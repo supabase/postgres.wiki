@@ -24,19 +24,23 @@ $ ansible-galaxy install ANXS.postgresql -r tasks/install_roles.yml --force
 
 ### Build
 
-- `DO_TOKEN`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
+- `AWS_ACCESS_KEY`, `AWS_SECRET_KEY`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid AWS regions can be found [here](https://docs.aws.amazon.com/general/latest/gr/ec2-service.html).
 ```
-$ export DO_TOKEN=your_digital_ocean_token
+$ export AWS_ACCESS_KEY=your_aws_access_key
+$ export AWS_SECRET_KEY=your_aws_secret_key
 $ export SNAPSHOT_NAME=your_snapshot_name
 $ export REGION=your_chosen_region
 ```
 
-### Create the Digital Ocean snapshot
-
+###  Create the AWS AMI
 ```
 $ packer build \
-  -var "do_token=$DO_TOKEN" \
+  -var "aws_access_key=$AWS_ACCESS_KEY" \
+  -var "aws_secret_key=$AWS_SECRET_KEY" \
   -var "name=$SNAPSHOT_NAME" \
   -var "region=$REGION" \
-  digitalOcean.json
+  amazon.json
 ```
+
+Once this is complete, you now have a snapshot or AMI available to use for any of your droplets or EC2 instances respectively.
+
