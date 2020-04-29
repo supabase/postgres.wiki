@@ -4,6 +4,8 @@ We are still in the process of registering for the Digital Ocean marketplace. Su
 
 Side note: it's an outrage that nobody has made Postgres easily available on DO yet.
 
+<kbd><img src="https://gitcdn.xyz/repo/supabase/supabase/master/web/static/watch-repo.gif" alt="Watch this repo"/></kbd>
+
 
 # Build from scratch
 
