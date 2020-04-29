@@ -2,14 +2,16 @@
 
 ## Marketplace
 
-- We are still in the process of registering for the Digital Ocean marketplace. Subscribe to our releases to get a notification when we are accepted
+We are still in the process of registering for the Digital Ocean marketplace. Subscribe to our releases to get a notification when we are accepted
+
+<small>
+Side note: it's an outrage that nobody has made Postgres easily available on DO yet.
+</small>
 
 <p align="center">
 <kbd><img src="https://gitcdn.xyz/repo/supabase/supabase/master/web/static/watch-repo.gif" alt="Watch this repo"/></kbd>
 </p>
 
-
-Side note: it's an outrage that nobody has made Postgres easily available on DO yet.
 
 
 ## Build from scratch
