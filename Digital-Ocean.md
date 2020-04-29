@@ -1,6 +1,6 @@
 # Quick install
 
-We are still in the process of registering for the Digital Ocean marketplace. Subscribe to our releases to get a notification when we are accepted
+We are still in the process of registering for the Digital Ocean marketplace. Subscribe to the releases on this repo to get notified when we are accepted.
 
 Side note: it's an outrage that nobody has made Postgres easily available on DO yet.
 
