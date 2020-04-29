@@ -15,12 +15,12 @@ The following prerequisites must be installed:
 *  [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/index.html)
  
 
-## Install the Ansible role `ANXS.postgresql`.
+### Install the Ansible role `ANXS.postgresql`.
 ```
 $ ansible-galaxy install ANXS.postgresql -r tasks/install_roles.yml --force
 ```
 
-## Build
+### Build
 
 - `DO_TOKEN`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
 ```
@@ -29,7 +29,7 @@ $ export SNAPSHOT_NAME=your_snapshot_name
 $ export REGION=your_chosen_region
 ```
 
-## Create the Digital Ocean snapshot
+### Create the Digital Ocean snapshot
 
 ```
 $ packer build \
