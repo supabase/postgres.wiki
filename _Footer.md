@@ -1,5 +1,5 @@
 
-### Stay updated
+## Stay updated
 
 Subscribe to this repo to get notified when we release new builds and versions.
 
