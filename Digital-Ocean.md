@@ -6,41 +6,27 @@ Side note: it's an outrage that nobody has made Postgres easily available on DO 
 
 <kbd><img src="https://gitcdn.xyz/repo/supabase/supabase/master/web/static/watch-repo.gif" alt="Watch this repo"/></kbd>
 
-
 # Build from scratch
-
-**Before you begin**
-
-The following prerequisites must be installed:
-
-*  [Packer](https://www.packer.io/intro/getting-started/install.html)
-*  [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/index.html)
- 
-
-### Install the Ansible role `ANXS.postgresql`.
-```
-$ ansible-galaxy install ANXS.postgresql -r tasks/install_roles.yml --force
-```
 
 ### Build
 
-- `AWS_ACCESS_KEY`, `AWS_SECRET_KEY`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid AWS regions can be found [here](https://docs.aws.amazon.com/general/latest/gr/ec2-service.html).
+- `DO_TOKEN`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
 ```
-$ export AWS_ACCESS_KEY=your_aws_access_key
-$ export AWS_SECRET_KEY=your_aws_secret_key
+$ export DO_TOKEN=your_digital_ocean_token
 $ export SNAPSHOT_NAME=your_snapshot_name
 $ export REGION=your_chosen_region
 ```
 
-###  Create the AWS AMI
+### Create the Digital Ocean snapshot
+
 ```
 $ packer build \
-  -var "aws_access_key=$AWS_ACCESS_KEY" \
-  -var "aws_secret_key=$AWS_SECRET_KEY" \
+  -var "do_token=$DO_TOKEN" \
   -var "name=$SNAPSHOT_NAME" \
   -var "region=$REGION" \
-  amazon.json
+  digitalOcean.json
 ```
 
-Once this is complete, you now have a snapshot or AMI available to use for any of your droplets or EC2 instances respectively.
+### Notes
 
+To be in line with the standards of images found in the Digital Ocean Marketplace, scripts found in `scripts` are also ran to clean up the snapshot and make it compatible with the Marketplace. They are taken from [here](https://github.com/digitalocean/marketplace-partners/tree/master/scripts). More information on what these scripts achieve can be found [here](https://github.com/digitalocean/marketplace-partners/blob/master/getting-started.md).
