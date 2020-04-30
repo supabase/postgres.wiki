@@ -1,9 +1,28 @@
 # Quick install
+The image is now available in [Docker Hub](https://hub.docker.com/r/supabase/postgres) under the name `supabase/postgres`. 
 
-This is next on our list! Subscribe to the releases on this repo to get notified when we are accepted.
-
-<kbd><img src="https://gitcdn.xyz/repo/supabase/supabase/master/web/static/watch-repo.gif" alt="Watch this repo"/></kbd>
+You can use the [docker-compose file](https://github.com/supabase/postgres/blob/develop/docker/docker-compose.yml) available in this repository as your starting point. You can then run:
+```
+$ docker-compose up
+```
 
 # Build from scratch
+- Make sure that you are in the correct directory
+```
+$ cd docker
+```
 
-- Coming soon
+- Build the image
+```
+$ docker build --tag {{ docker_tag }} --tag {{ docker_tag }}:{{ version }}
+```
+
+- Run the image
+```
+$ docker run --publish 5432:5432 -e POSTGRES_PASSWORD=postgres --name {{ container_name }} {{ docker_tag}}
+```
+
+- Delete the container once you're done
+```
+$ docker rm --force {{ container_name }}
+```
