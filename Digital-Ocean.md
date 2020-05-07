@@ -10,10 +10,9 @@ Side note: it's an outrage that nobody has made Postgres easily available on DO 
 
 ### Build
 
-- `DO_TOKEN`, `SNAPSHOT_NAME` and `REGION` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
+- `DO_TOKEN` and `REGION` both need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
 ```
 $ export DO_TOKEN=your_digital_ocean_token
-$ export SNAPSHOT_NAME=your_snapshot_name
 $ export REGION=your_chosen_region
 ```
 
@@ -22,7 +21,6 @@ $ export REGION=your_chosen_region
 ```
 $ packer build \
   -var "do_token=$DO_TOKEN" \
-  -var "name=$SNAPSHOT_NAME" \
   -var "region=$REGION" \
   digitalOcean.json
 ```
