@@ -14,7 +14,7 @@ Each page has instructions for how you can build your own Postgres image. Before
 
 Install the Ansible role `ANXS.postgresql`.
 ```
-$ ansible-galaxy install ANXS.postgresql
+$ ansible-galaxy install anxs.postgresql -r ansible/install_roles.yml --force
 ```
  
 
