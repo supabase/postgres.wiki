@@ -48,6 +48,36 @@ $ packer build \
   digitalOcean.json
 ```
 
+# Build on top of an existing version
+If you wish to build on top on an already existing version of Supabase Postgres, you need not build everything from scratch. You can circumvent the long build time. This utilises the [tag feature](https://docs.ansible.com/ansible/latest/user_guide/playbooks_tags.html) of Ansible.
+
+### Making your changes
+In the directory `ansible`, you can add new tasks in `playbook.yml`. You would then need to provide each of these new tasks with a tag for it to be identified. For this guide, we will use a tag named `update`.
+
+### Build
+
+- `DO_TOKEN`, `REGION`, `SNAPSHOT_REGIONS`, `IMAGE_NAME` and `ARGS` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/). For `SNAPSHOT_REGIONS`, regions are all contained in a single string, separated with a comma (eg. **'fra1,nyc1,sgp1'**). FOR `IMAGE_NAME`, the image name (**supabase-supabasepostgres-18-04**) of the marketplace version of Supabase Postgres should be used.
+```
+$ export DO_TOKEN=your_digital_ocean_token
+$ export REGION=your_chosen_region
+$ export SNAPSHOT_REGIONS=your_chosen_snapshot_regions
+$ export IMAGE_NAME="supabase-supabasepostgres-18-04"
+$ export ARGS="--tags,update"
+```
+Because we ultimately set the additional argument of `--tags "update"`, we are signaling to Ansible to only run the tasks that have the tag `update`. Everything that has already been built before are skipped. You would need to make sure however that both versions in this repository and the marketplace image of Supabase Postgres are the same. You might be skipping crucial updates otherwise.
+
+### Create the Digital Ocean snapshot
+
+```
+$ packer build \
+  -var "do_token=$DO_TOKEN" \
+  -var "region=$REGION" \
+  -var "snapshot_regions=$SNAPSHOT_REGIONS" \
+  -var "image_name=$IMAGE_NAME" \
+  -var "ansible_arguments=$ARGS" \
+  digitalOcean.json
+```
+
 ### Notes
 
 To be in line with the standards of images found in the Digital Ocean Marketplace, scripts found in `scripts` are also ran to clean up the snapshot and make it compatible with the Marketplace. They are taken from [here](https://github.com/digitalocean/marketplace-partners/tree/master/scripts). More information on what these scripts achieve can be found [here](https://github.com/digitalocean/marketplace-partners/blob/master/getting-started.md).
