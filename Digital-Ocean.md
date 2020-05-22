@@ -31,10 +31,11 @@ With any SQL client of your choice (Such as [DBeaver](https://dbeaver.io/)), con
 
 ### Build
 
-- `DO_TOKEN` and `REGION` both need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/).
+- `DO_TOKEN`, `REGION`, `SNAPSHOT_REGIONS` all need to be defined. A list of valid Digital Ocean regions can be found [here](https://www.digitalocean.com/docs/platform/availability-matrix/). For `SNAPSHOT_REGIONS`, regions are all contained in a single string, separated with a comma (eg. **'fra1,nyc1,sgp1'**).
 ```
 $ export DO_TOKEN=your_digital_ocean_token
 $ export REGION=your_chosen_region
+$ export SNAPSHOT_REGIONS=your_chosen_snapshot_regions
 ```
 
 ### Create the Digital Ocean snapshot
@@ -43,6 +44,7 @@ $ export REGION=your_chosen_region
 $ packer build \
   -var "do_token=$DO_TOKEN" \
   -var "region=$REGION" \
+  -var "snapshot_regions=$SNAPSHOT_REGIONS" \
   digitalOcean.json
 ```
 
