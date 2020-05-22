@@ -5,10 +5,10 @@ You can use the [docker-compose file](https://github.com/supabase/postgres/blob/
 ```
 $ docker-compose up
 ```
-As the image is based on the [postgreSQL 12 image](https://hub.docker.com/_/postgres), environment variables from the postgreSQL 12 image is applicable to this image.
+As the image is based on the [postgreSQL 12 image](https://hub.docker.com/_/postgres), environment variables from the postgreSQL 12 image are applicable to this image.
 
 # Build from scratch
-- Make sure that you are in the correct directory
+- Make sure that you are in the correct directory of this repository
 ```
 $ cd docker
 ```
