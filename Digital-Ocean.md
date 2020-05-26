@@ -1,3 +1,9 @@
+# Table of Contents
+- [Quick install](https://github.com/supabase/postgres/wiki/Digital-Ocean#quick-install)
+- [Build from scratch](https://github.com/supabase/postgres/wiki/Digital-Ocean#build-on-top-of-an-existing-version)
+- [Build on top of an existing version](https://github.com/supabase/postgres/wiki/Digital-Ocean#build-on-top-of-an-existing-version)
+- [Attaching and using a volume](https://github.com/supabase/postgres/wiki/Digital-Ocean#attaching-and-using-a-volume)
+
 # Quick install
 ### 1. Create your droplet
 Head over to our Digital Ocean marketplace [listing](https://marketplace.digitalocean.com/apps/supabase-postgres) and create your droplet. You are free to create one even at the most basic configuration. No restrictions for you here.
@@ -77,6 +83,9 @@ $ packer build \
   -var "ansible_arguments=$ARGS" \
   digitalOcean.json
 ```
+# Attaching and using a volume
+
+
 
 ### Notes
 
