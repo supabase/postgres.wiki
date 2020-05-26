@@ -141,7 +141,7 @@ data_directory = `/mnt/volume_sgp1_01/postgresql/12/main`
 $ sudo systemctl start postgresql
 ```
 
-### 7. Check if everything is working
+### 8. Check if everything is working
 - **Check if Postgres is up**
 ```
 $ sudo systemctl status postgresql
@@ -158,7 +158,7 @@ At this point, this should return a path of `/mnt/volume_sgp1_01/postgresql/12/m
 
 - **Verify the integrity of any existing data**
 
-### 8. Delete back up
+### 9. Delete back up
 ```
 $ sudo rm -rf /var/lib/postgresql/12/main.bak
 ```
