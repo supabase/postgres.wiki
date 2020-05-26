@@ -90,7 +90,7 @@ $ packer build \
 # Attaching and using a volume
 If you have a volume attached to your droplet, you can make the volume the default data directory for your Postgres server. Instructions provided are with reference to this [guide](https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-16-04).
 
-### Determine path for current data directory
+### 1. Determine path for current data directory
 ```
 $ sudo -u postgres psql
 
@@ -98,28 +98,28 @@ postgres=# SHOW data_directory;
 ```
 For the current build of Supabase Postgres, this would return a path of `/var/lib/postgresql/12/main`.
 
-### Determine path for attached volume
+### 2. Determine path for attached volume
 ```
 $ ls /mnt/
 ```
 An example path that we would use for this guide will be `/mnt/volume_sgp1_01`.
 
-### Shut down Postgres
+### 3. Shut down Postgres
 ```
 $ sudo systemctl stop postgresql
 ```
 
-### Copy over the data directory over to the attached volume
+### 4. Copy over the data directory over to the attached volume
 ```
 $ sudo rsync -av /var/lib/postgresql /mnt/volume_sgp1_01
 ```
 
-### Backing up current data directory
+### 5. Backing up current data directory
 ```
 $ sudo mv /var/lib/postgresql/12/main /var/lib/postgresql/12/main.bak
 ```
 
-### Point to the new data directory path
+### 6. Point to the new data directory path
 ```
 $ sudo vim /etc/postgresql/12/main/postgresql.conf
 ```
@@ -136,12 +136,12 @@ data_directory = `/mnt/volume_sgp1_01/postgresql/12/main`
 ...
 ```
 
-### Restart Postgres
+### 7. Restart Postgres
 ```
 $ sudo systemctl start postgresql
 ```
 
-### Check if everything is working
+### 7. Check if everything is working
 - **Check if Postgres is up**
 ```
 $ sudo systemctl status postgresql
@@ -158,7 +158,7 @@ At this point, this should return a path of `/mnt/volume_sgp1_01/postgresql/12/m
 
 - **Verify the integrity of any existing data**
 
-### Delete back up
+### 8. Delete back up
 ```
 $ sudo rm -rf /var/lib/postgresql/12/main.bak
 ```
