@@ -84,9 +84,84 @@ $ packer build \
   digitalOcean.json
 ```
 # Attaching and using a volume
+If you have a volume attached to your droplet, you can make the volume the default data directory for your Postgres server. Instructions provided are with reference to this [guide](https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-16-04).
 
+### Determine path for current data directory
+```
+$ sudo -u postgres psql
 
+postgres=# SHOW data_directory;
+```
+For the current build of Supabase Postgres, this would return a path of `/var/lib/postgresql/12/main`.
 
+### Determine path for attached volume
+```
+$ ls /mnt/
+```
+An example path that we would use for this guide will be `/mnt/volume_sgp1_01`.
+
+### Shut down Postgres
+```
+$ sudo systemctl stop postgresql
+```
+
+### Copy over the data directory over to the attached volume
+```
+$ sudo rsync -av /var/lib/postgresql /mnt/volume_sgp1_01
+```
+
+### Backing up current data directory
+```
+$ sudo mv /var/lib/postgresql/12/main /var/lib/postgresql/12/main.bak
+```
+
+### Point to the new data directory path
+```
+$ sudo vim /etc/postgresql/12/main/postgresql.conf
+```
+Inside the configuration, change the following:
+```
+...
+data_directory = `/var/lib/postgresql/12/main`
+...
+```
+to
+```
+...
+data_directory = `/mnt/volume_sgp1_01/postgresql/12/main`
+...
+```
+
+### Restart Postgres
+```
+$ sudo systemctl start postgresql
+```
+
+### Check if everything is working
+- **Check if Postgres is up**
+```
+$ sudo systemctl status postgresql
+```
+
+- **Check if the data directory path has been updated**
+```
+$ sudo -u postgres psql
+```
+```
+postgres=# SHOW data_directory;
+```
+At this point, this should return a path of `/mnt/volume_sgp1_01/postgresql/12/main`.
+
+- **Verify the integrity of any existing data**
+
+Do this with any SQL client of your choice.
+
+### Delete back up
+```
+$ sudo rm -rf /var/lib/postgresql/12/main.bak
+```
+
+---
 ### Notes
 
 To be in line with the standards of images found in the Digital Ocean Marketplace, scripts found in `scripts` are also ran to clean up the snapshot and make it compatible with the Marketplace. They are taken from [here](https://github.com/digitalocean/marketplace-partners/tree/master/scripts). More information on what these scripts achieve can be found [here](https://github.com/digitalocean/marketplace-partners/blob/master/getting-started.md).
