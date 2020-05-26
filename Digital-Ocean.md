@@ -54,6 +54,10 @@ $ packer build \
   digitalOcean.json
 ```
 
+### Notes
+
+To be in line with the standards of images found in the Digital Ocean Marketplace, scripts found in `scripts` are also ran to clean up the snapshot and make it compatible with the Marketplace. They are taken from [here](https://github.com/digitalocean/marketplace-partners/tree/master/scripts). More information on what these scripts achieve can be found [here](https://github.com/digitalocean/marketplace-partners/blob/master/getting-started.md).
+
 # Build on top of an existing version
 If you wish to build on top on an already existing version of Supabase Postgres, you need not build everything from scratch. You can circumvent the long build time. This utilises the [tag feature](https://docs.ansible.com/ansible/latest/user_guide/playbooks_tags.html) of Ansible.
 
@@ -154,14 +158,9 @@ At this point, this should return a path of `/mnt/volume_sgp1_01/postgresql/12/m
 
 - **Verify the integrity of any existing data**
 
-Do this with any SQL client of your choice.
-
 ### Delete back up
 ```
 $ sudo rm -rf /var/lib/postgresql/12/main.bak
 ```
 
 ---
-### Notes
-
-To be in line with the standards of images found in the Digital Ocean Marketplace, scripts found in `scripts` are also ran to clean up the snapshot and make it compatible with the Marketplace. They are taken from [here](https://github.com/digitalocean/marketplace-partners/tree/master/scripts). More information on what these scripts achieve can be found [here](https://github.com/digitalocean/marketplace-partners/blob/master/getting-started.md).
