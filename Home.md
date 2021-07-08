@@ -16,7 +16,5 @@ Each page has instructions for how you can build your own Postgres image. Before
 All latest features can be found [here](https://github.com/supabase/postgres#postgres--goodies).
 
 ## Customizing 
-
-1. The Postgres server can be further customized. Available provisioning variables that can be manipulated are found in `ansible/vars.yml`
-2. There are also additional provisioning variables from the role [anxs.postgres](https://github.com/ANXS/postgresql). The exhaustive list can be found [here](https://github.com/ANXS/postgresql/blob/master/defaults/main.yml).
+The Postgres server can be customized further, depending on your needs. Configuration files can be found edited [here](https://github.com/supabase/postgres/tree/feature/supabasePostgresV1.0/ansible/files).
 
