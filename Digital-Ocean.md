@@ -44,6 +44,22 @@ $ export REGION=your_chosen_region
 $ export SNAPSHOT_REGIONS=your_chosen_snapshot_regions
 ```
 
+- Set the value for `ANSIBLE_ARGUMENTS` to the following so as not to build Supabase internal toolings.
+```
+$ export ANSIBLE_ARGUMENTS="--skip-tags,update-only,-v,-e,supabase_internal='false'"
+```
+
+- If you want to omit building PgBouncer or PostgREST, define `ANSIBLE_ARGUMENTS` accordingly:
+```
+# Omit PgBouncer
+# "--skip-tags,install-pgbouncer" omits it
+$ export ANSIBLE_ARGUMENTS="--skip-tags,update-only,--skip-tags,install-pgbouncer,-v,-e,supabase_internal='false'"
+
+# Omit PostgREST
+# "--skip-tags,install-postgrest" omits it
+$ export ANSIBLE_ARGUMENTS="--skip-tags,update-only,--skip-tags,install-pgbouncer,-v,-e,supabase_internal='false'"
+```
+
 ### Create the Digital Ocean snapshot
 
 ```
@@ -51,6 +67,7 @@ $ packer build \
   -var "do_token=$DO_TOKEN" \
   -var "region=$REGION" \
   -var "snapshot_regions=$SNAPSHOT_REGIONS" \
+  -var "ansible_arguments=$ANSIBLE_ARGUMENTS" \
   digitalOcean.json
 ```
 
