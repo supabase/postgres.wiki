@@ -5,22 +5,17 @@ You can use the [docker-compose file](https://github.com/supabase/postgres/blob/
 ```
 $ docker-compose up
 ```
-As the image is based on the [postgreSQL 12 image](https://hub.docker.com/_/postgres), environment variables from the postgreSQL 12 image are applicable to this image.
+As the image is based on the [postgreSQL 13 image](https://hub.docker.com/_/postgres), environment variables from the postgreSQL 13 image are applicable to this image.
 
 # Build from scratch
-- Make sure that you are in the correct directory of this repository
+- Build the image via Ansible
 ```
-$ cd docker
+$ ansible-playbook ansible/playbook-docker.yml
 ```
-
-- Build the image
-```
-$ docker build --tag {{ docker_tag }} --tag {{ docker_tag }}:{{ version }}
-```
-
+- This will produce an image locally called `supabase/postgres`
 - Run the image
 ```
-$ docker run --publish 5432:5432 -e POSTGRES_PASSWORD=postgres --name {{ container_name }} {{ docker_tag}}
+$ docker run --detach --publish 5432:5432 -env POSTGRES_PASSWORD=postgres --name {{ container_name }} supabase/postgres
 ```
 
 - Delete the container once you're done
