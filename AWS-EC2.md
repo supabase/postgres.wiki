@@ -17,20 +17,19 @@ $ export REGION=your_chosen_region
 $ export AMI_REGIONS=your_chosen_regions_separated_with_a_comma(,)
 ```
 
-- Set the value for `ANSIBLE_ARGUMENTS` to the following so as not to build Supabase internal toolings.
+`ANSIBLE_ARGUMENTS` by default excludes PgBouncer and PostgREST.
 ```
-$ export ANSIBLE_ARGUMENTS="--skip-tags,update-only,-v,-e,supabase_internal='false'"
+"--skip-tags,update-only,--skip-tags,install-postgrest,--skip-tags,install-pgbouncer,--skip-tags,install-supabase-internal"
 ```
 
-- If you want to omit building PgBouncer or PostgREST, include the following to the string when defining `ANSIBLE_ARGUMENTS`:
+If you want to install any of them into your image, set the value for `ANSIBLE_ARGUMENTS` while omitting the following parts:
 ```
-# Omit PgBouncer
+# Remove this part to install PgBouncer
 "--skip-tags,install-pgbouncer"
 
-# Omit PostgREST
+# Remove this part to install PostgREST
 "--skip-tags,install-postgrest"
 ```
-
 
 ###  Create the AWS AMI
 ```
