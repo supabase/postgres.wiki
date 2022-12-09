@@ -16,7 +16,7 @@ $ docker build --tag custom-postgres:latest --build-arg VERSION=14.1 .
 - This will produce an image locally called `custom-postgres:latest`
 - Run the image
 ```
-$ docker run --detach --publish 5432:5432 -env POSTGRES_PASSWORD=postgres --name {{ container_name }} custom-postgres:latest
+$ docker run --detach --publish 5432:5432 --env POSTGRES_PASSWORD=postgres --name {{ container_name }} custom-postgres:latest
 ```
 
 - Delete the container once you're done
